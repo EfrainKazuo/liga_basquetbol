@@ -10,7 +10,7 @@ class EquipoController extends Controller
 {
     public function index()
     {
-        $equipos = Equipo::orderBy('nombre')->paginate(10);
+        $equipos = Equipo::withCount('jugadores')->orderBy('nombre')->paginate(10);
         return view('equipos.index', compact('equipos'));
     }
 
