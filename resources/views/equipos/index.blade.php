@@ -18,7 +18,6 @@
         <th>Ciudad</th>
         <th>Entrenador</th>
         <th>Jugadores</th>
-        <th>Jugadores</th>   {{-- nueva --}}
         <th class="text-end">Acciones</th>
     </tr>
 </thead>
@@ -30,8 +29,6 @@
                         <td>{{ $equipo->ciudad }}</td>
                         <td>{{ $equipo->entrenador }}</td>
                         <td>{{ $equipo->jugadores_count }}</td>
-                        <td>{{ $equipo->entrenador }}</td>
-                        <td>{{ $equipo->jugadores_count }}</td>   {{-- nueva --}}
                         
                         <td class="text-end">
                             <a href="{{ route('equipos.show', $equipo) }}" class="btn btn-sm btn-outline-secondary">Ver</a>
@@ -46,7 +43,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center text-muted py-4">Aún no hay equipos registrados.</td>
+                        <td colspan="6" class="text-center text-muted py-4">Aún no hay equipos registrados.</td>
                     </tr>
                 @endforelse
             </tbody>
