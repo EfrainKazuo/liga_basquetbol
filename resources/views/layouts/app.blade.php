@@ -42,6 +42,9 @@
                         <span class="small text-secondary">{{ auth()->user()->name }}</span>
                         <button type="submit" class="btn btn-outline-secondary btn-sm">Cerrar sesión</button>
                     </form>
+                    @guest
+                     <a href="{{ route('login') }}" class="btn btn-outline-secondary btn-sm">Iniciar sesión</a>
+                    @endguest
                 </div>
             @endauth
         </div>
