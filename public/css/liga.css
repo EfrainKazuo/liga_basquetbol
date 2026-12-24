@@ -199,3 +199,30 @@ h6 {
     border-top: 1px solid var(--liga-border);
     margin-top: 2rem;
 }
+/* Pestañas de partidos (.liga-tabs): activa en naranja, inactivas en blanco */
+.liga-tabs {
+    --bs-nav-tabs-link-active-color: var(--liga-accent);
+    --bs-nav-tabs-link-active-bg: var(--liga-surface);
+    --bs-nav-tabs-link-active-border-color: var(--liga-accent) var(--liga-border) var(--liga-surface);
+    border-bottom-color: var(--liga-border);
+}
+
+.liga-tabs .nav-link {
+    color: #fff;
+    border-color: transparent;
+}
+
+.liga-tabs .nav-link:hover,
+.liga-tabs .nav-link:focus {
+    color: var(--liga-accent);
+    border-color: var(--liga-border) var(--liga-border) transparent;
+}
+
+.liga-tabs .nav-link.active,
+.liga-tabs .nav-link.active:hover,
+.liga-tabs .nav-link.active:focus,
+.liga-tabs .nav-link[aria-selected="true"] {
+    color: var(--liga-accent);
+    background-color: var(--liga-surface);
+    border-color: var(--liga-accent) var(--liga-border) var(--liga-surface);
+}
