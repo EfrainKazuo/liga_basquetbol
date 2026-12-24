@@ -45,7 +45,7 @@
             @foreach (\App\Models\Partido::ESTADOS as $estado)
                 <option value="{{ $estado }}"
                     @selected(old('estado', $partido->estado ?? 'programado') === $estado)>
-                    {{ ucfirst($estado) }}
+                    {{ $estado === 'en_juego' ? 'En juego' : ucfirst($estado) }}
                 </option>
             @endforeach
         </select>
