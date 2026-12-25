@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Partido extends Model
 {
-    public const ESTADOS = ['programado', 'finalizado'];
+public const ESTADOS = ['programado', 'en_juego', 'en_curso', 'finalizado'];
 
     protected $fillable = [
         'equipo_local_id',

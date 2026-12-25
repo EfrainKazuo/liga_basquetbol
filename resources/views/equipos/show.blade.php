@@ -28,7 +28,7 @@
     <table class="table table-sm table-hover align-middle">
         <thead class="table-light">
             <tr>
-                <th>#</th>
+                <th>#Camiseta</th>
                 <th>Nombre</th>
                 <th>Posición</th>
                 <th>Altura</th>

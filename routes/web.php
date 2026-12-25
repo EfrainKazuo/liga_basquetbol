@@ -7,8 +7,10 @@ use App\Http\Controllers\JugadorController;
 use App\Http\Controllers\PartidoController;
 use App\Http\Controllers\EstadisticaController;
 
-
 Route::get('/', fn () => redirect()->route('dashboard'));
+
+// Pública: cualquier persona puede ver la tabla de posiciones
+Route::get('/posiciones', [EstadisticaController::class, 'posiciones'])->name('posiciones');
 
 Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
@@ -21,7 +23,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/dashboard', [EstadisticaController::class, 'dashboard'])->name('dashboard');
-    Route::get('/posiciones', [EstadisticaController::class, 'posiciones'])->name('posiciones');
 
     Route::resource('equipos', EquipoController::class);
 
