@@ -11,11 +11,30 @@ class PartidoController extends Controller
 {
     public function index()
     {
-        $partidos = Partido::with(['local', 'visitante'])
-            ->orderByDesc('fecha')
-            ->paginate(10);
+        $enJuego = $this->consultarPorEstado('en_juego', 'desc');
+        $idsEnJuego = $enJuego->pluck('id');
 
-        return view('partidos.index', compact('partidos'));
+        $proximos = $this->consultarPorEstado('programado', 'asc', $idsEnJuego);
+        $idsOcupados = $idsEnJuego->merge($proximos->pluck('id'));
+
+        $finalizados = $this->consultarPorEstado('finalizado', 'desc', $idsOcupados);
+
+        $contadores = [
+            'proximos'    => $proximos->count(),
+            'en_juego'    => $enJuego->count(),
+            'finalizados' => $finalizados->count(),
+        ];
+
+        return view('partidos.index', compact('enJuego', 'proximos', 'finalizados', 'contadores'));
+    }
+
+    private function consultarPorEstado(string $estado, string $direccion, $excluirIds = null)
+    {
+        return Partido::with(['local', 'visitante'])
+            ->where('estado', $estado)
+            ->when($excluirIds?->isNotEmpty(), fn ($q) => $q->whereNotIn('id', $excluirIds))
+            ->orderBy('fecha', $direccion)
+            ->get();
     }
 
     public function create()
@@ -58,17 +77,19 @@ class PartidoController extends Controller
 
     private function validar(Request $request): array
     {
-        $finalizado = $request->input('estado') === 'finalizado';
+        $estado = $request->input('estado');
+        $requiereMarcador = in_array($estado, ['en_juego', 'finalizado'], true);
+        $esFinalizado = $estado === 'finalizado';
 
         $data = $request->validate([
             'equipo_local_id'     => ['required', 'exists:equipos,id'],
             'equipo_visitante_id' => ['required', 'exists:equipos,id', 'different:equipo_local_id'],
             'fecha'               => ['required', 'date'],
             'estado'              => ['required', Rule::in(Partido::ESTADOS)],
-            'puntos_local'        => [Rule::requiredIf($finalizado), 'nullable', 'integer', 'min:0', 'max:300'],
+            'puntos_local'        => [Rule::requiredIf($requiereMarcador), 'nullable', 'integer', 'min:0', 'max:300'],
             'puntos_visitante'    => [
-                Rule::requiredIf($finalizado), 'nullable', 'integer', 'min:0', 'max:300',
-                Rule::when($finalizado, ['different:puntos_local']),
+                Rule::requiredIf($requiereMarcador), 'nullable', 'integer', 'min:0', 'max:300',
+                Rule::when($esFinalizado, ['different:puntos_local']),
             ],
         ], [
             'equipo_visitante_id.different' => 'El equipo visitante debe ser distinto al local.',
