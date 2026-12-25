@@ -35,6 +35,9 @@
                 <p class="mt-3 mb-0 text-center">
                     ¿No tienes cuenta? <a href="{{ route('register') }}">Regístrate</a>
                 </p>
+                <p class="mt-2 mb-0 text-center">
+                     <a href="{{ route('posiciones') }}">Ver tabla de posiciones</a>
+                </p>
             </div>
         </div>
     </div>
