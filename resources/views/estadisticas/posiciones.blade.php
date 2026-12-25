@@ -32,9 +32,13 @@
                             @endif
                         </td>
                         <td>
-                            <a href="{{ route('equipos.show', $fila->equipo) }}" class="text-decoration-none">
-                                {{ $fila->equipo->nombre }}
-                            </a>
+@auth
+    <a href="{{ route('equipos.show', $fila->equipo) }}" class="text-decoration-none">
+        {{ $fila->equipo->nombre }}
+    </a>
+@else
+    {{ $fila->equipo->nombre }}
+@endauth
                         </td>
                         <td class="text-center">{{ $fila->pj }}</td>
                         <td class="text-center">{{ $fila->g }}</td>
