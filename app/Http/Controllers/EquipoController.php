@@ -8,25 +8,24 @@ use Illuminate\Validation\Rule;
 
 class EquipoController extends Controller
 {
-    public function index()
-    {
-        $equipos = Equipo::withCount('jugadores')->orderBy('nombre')->paginate(10);
-        return view('equipos.index', compact('equipos'));
-    }
+   public function index(Request $request)
+{
+    $q = trim((string) $request->query('q', ''));
 
-    public function create()
-    {
-        return view('equipos.create');
-    }
+    $equipos = Equipo::withCount('jugadores')
+        ->when($q !== '', function ($query) use ($q) {
+            $query->where(function ($sub) use ($q) {
+                $sub->where('nombre', 'like', "%{$q}%")
+                    ->orWhere('ciudad', 'like', "%{$q}%")
+                    ->orWhere('entrenador', 'like', "%{$q}%");
+            });
+        })
+        ->orderBy('nombre')
+        ->paginate(10)
+        ->withQueryString();
 
-    public function store(Request $request)
-    {
-        Equipo::create($this->validar($request));
-
-        return redirect()->route('equipos.index')
-            ->with('success', 'Equipo creado correctamente.');
-    }
-
+    return view('equipos.index', compact('equipos', 'q'));
+}
 public function show(Equipo $equipo)
 {
     $jugadores = $equipo->jugadores()->orderBy('numero_camiseta')->get();

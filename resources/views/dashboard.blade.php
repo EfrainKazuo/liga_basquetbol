@@ -17,8 +17,16 @@
     <div class="col-6 col-md-3">
         <div class="card shadow-sm text-center">
             <div class="card-body">
-                <div class="display-6">{{ $totales['jugadores'] }}</div>
-                <div class="text-muted">Jugadores</div>
+                <div class="display-6">{{ $totales['programados'] }}</div>
+                <div class="text-muted">Partidos programados</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <div class="display-6">{{ $totales['en_curso'] }}</div>
+                <div class="text-muted">Partidos en curso</div>
             </div>
         </div>
     </div>
@@ -26,19 +34,12 @@
         <div class="card shadow-sm text-center">
             <div class="card-body">
                 <div class="display-6">{{ $totales['finalizados'] }}</div>
-                <div class="text-muted">Partidos jugados</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-6 col-md-3">
-        <div class="card shadow-sm text-center">
-            <div class="card-body">
-                <div class="display-6">{{ $totales['programados'] }}</div>
-                <div class="text-muted">Por jugar</div>
+                <div class="text-muted">Partidos finalizados</div>
             </div>
         </div>
     </div>
 </div>
+  
 
 <div class="row g-3 mb-4">
     <div class="col-md-6">

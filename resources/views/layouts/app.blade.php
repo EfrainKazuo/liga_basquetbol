@@ -44,6 +44,10 @@
                     </form>
                 </div>
             @endauth
+
+            @guest
+                <a href="{{ route('login') }}" class="btn btn-outline-secondary btn-sm">Iniciar sesión</a>
+            @endguest
         </div>
     </nav>
 
