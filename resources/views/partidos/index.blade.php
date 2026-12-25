@@ -8,60 +8,50 @@
     <a href="{{ route('partidos.create') }}" class="btn btn-primary">+ Nuevo partido</a>
 </div>
 
-<div class="card shadow-sm">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-            <thead class="table-dark">
-                <tr>
-                    <th>Fecha</th>
-                    <th class="text-end">Local</th>
-                    <th class="text-center">Marcador</th>
-                    <th>Visitante</th>
-                    <th>Estado</th>
-                    <th class="text-end">Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($partidos as $partido)
-                    <tr>
-                        <td>{{ $partido->fecha->format('d/m/Y H:i') }}</td>
-                        <td class="text-end">{{ $partido->local->nombre }}</td>
-                        <td class="text-center">
-                            @if ($partido->estado === 'finalizado')
-                                <strong>{{ $partido->puntos_local }} - {{ $partido->puntos_visitante }}</strong>
-                            @else
-                                <span class="text-muted">vs</span>
-                            @endif
-                        </td>
-                        <td>{{ $partido->visitante->nombre }}</td>
-                        <td>
-                            @if ($partido->estado === 'finalizado')
-                                <span class="badge bg-success">Finalizado</span>
-                            @else
-                                <span class="badge bg-warning text-dark">Programado</span>
-                            @endif
-                        </td>
-                        <td class="text-end">
-                            <a href="{{ route('partidos.edit', $partido) }}" class="btn btn-sm btn-outline-primary">Editar</a>
-                            <form method="POST" action="{{ route('partidos.destroy', $partido) }}" class="d-inline"
-                                  onsubmit="return confirm('¿Eliminar este partido?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
-                            </form>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="6" class="text-center text-muted py-4">Aún no hay partidos registrados.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
-</div>
+<ul class="nav nav-tabs liga-tabs mb-4" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-proximos" type="button" role="tab">
+            Próximos encuentros <span class="badge bg-secondary ms-1">{{ $contadores['proximos'] }}</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-en-juego" type="button" role="tab">
+            En juego <span class="badge bg-danger ms-1">{{ $contadores['en_juego'] }}</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-finalizados" type="button" role="tab">
+            Resultados pasados <span class="badge bg-success ms-1">{{ $contadores['finalizados'] }}</span>
+        </button>
+    </li>
+</ul>
 
-<div class="mt-3">
-    {{ $partidos->links() }}
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="tab-proximos" role="tabpanel">
+        @include('partidos._tabla', [
+            'partidos' => $proximos,
+            'titulo' => 'Próximos encuentros',
+            'modo' => 'programado',
+            'permitirEliminar' => true,
+            'mensajeVacio' => 'No hay próximos encuentros programados.',
+        ])
+    </div>
+    <div class="tab-pane fade" id="tab-en-juego" role="tabpanel">
+        @include('partidos._tabla', [
+            'partidos' => $enJuego,
+            'titulo' => '● En juego (en vivo)',
+            'headerClass' => 'text-danger',
+            'modo' => 'en_juego',
+            'mensajeVacio' => 'No hay partidos en juego en este momento.',
+        ])
+    </div>
+    <div class="tab-pane fade" id="tab-finalizados" role="tabpanel">
+        @include('partidos._tabla', [
+            'partidos' => $finalizados,
+            'titulo' => 'Resultados pasados',
+            'modo' => 'finalizado',
+            'mensajeVacio' => 'Aún no hay resultados pasados registrados.',
+        ])
+    </div>
 </div>
 @endsection
