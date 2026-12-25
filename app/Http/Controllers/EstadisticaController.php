@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Equipo;
-use App\Models\Jugador;
 use App\Models\Partido;
 
 class EstadisticaController extends Controller
@@ -26,9 +25,9 @@ class EstadisticaController extends Controller
 
         $totales = [
             'equipos'     => Equipo::count(),
-            'jugadores'   => Jugador::count(),
-            'finalizados' => Partido::where('estado', 'finalizado')->count(),
             'programados' => Partido::where('estado', 'programado')->count(),
+            'en_curso'    => Partido::where('estado', 'en_curso')->count(),
+            'finalizados' => Partido::where('estado', 'finalizado')->count(),
         ];
 
         $lider = $tabla->first();
